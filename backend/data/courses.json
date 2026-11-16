@@ -85,5 +85,34 @@
       { "hole": 17, "par": 4, "si": 12, "meters": 300 },
       { "hole": 18, "par": 4, "si": 14, "meters": 278 }
     ]
+  },
+  {
+    "id": "atalaya-new",
+    "name": "Atalaya Golf – New Course",
+    "tee": "Gul tee (mænd)",
+    "par": 71,
+    "courseRating": 68.4,
+    "slope": 122,
+    "note": "Afstande er antaget at være klubbens midterste kolonne (gul). Andre kilder har lidt andre afstande og en anden SI-fordeling. Tjek CR/slope og SI mod tavlen i klubben.",
+    "holes": [
+      { "hole": 1, "par": 4, "si": 10, "meters": 294 },
+      { "hole": 2, "par": 5, "si": 6, "meters": 458 },
+      { "hole": 3, "par": 4, "si": 12, "meters": 279 },
+      { "hole": 4, "par": 3, "si": 8, "meters": 145 },
+      { "hole": 5, "par": 4, "si": 14, "meters": 250 },
+      { "hole": 6, "par": 5, "si": 2, "meters": 437 },
+      { "hole": 7, "par": 4, "si": 18, "meters": 231 },
+      { "hole": 8, "par": 4, "si": 4, "meters": 298 },
+      { "hole": 9, "par": 3, "si": 16, "meters": 118 },
+      { "hole": 10, "par": 4, "si": 9, "meters": 267 },
+      { "hole": 11, "par": 4, "si": 13, "meters": 260 },
+      { "hole": 12, "par": 3, "si": 7, "meters": 206 },
+      { "hole": 13, "par": 3, "si": 11, "meters": 162 },
+      { "hole": 14, "par": 5, "si": 1, "meters": 469 },
+      { "hole": 15, "par": 4, "si": 15, "meters": 234 },
+      { "hole": 16, "par": 4, "si": 5, "meters": 282 },
+      { "hole": 17, "par": 3, "si": 17, "meters": 151 },
+      { "hole": 18, "par": 5, "si": 3, "meters": 545 }
+    ]
   }
 ]
