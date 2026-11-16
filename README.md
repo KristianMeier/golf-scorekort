@@ -5,6 +5,10 @@ courses (Santa Clara, Alhaurín, Los Arqueros – yellow tee, men) and type your
 per hole on your phone. Scores are saved in Supabase Postgres, so everyone sees the
 same scorecard. The page shows Out, In, Total and the result compared to par.
 
+`/stableford` shows Stableford points per hole and a leaderboard. Each player's
+playing handicap is `index × slope / 113 + (CR − par)`, rounded. The handicap indexes
+are in `frontend/src/handicaps.js`, and the maths is in `frontend/src/stableford.js`.
+
 **Live:** https://golf-scorekort.vercel.app
 **API:** https://golf-scorekort-api.vercel.app/api/courses
 
