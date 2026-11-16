@@ -1,0 +1,164 @@
+/* styles.css – simple, mobile-first styling */
+
+:root {
+  --green: #1f5f3a;
+  --green-light: #e7f1ea;
+  --text: #1c2420;
+  --muted: #6b7570;
+  --line: #d9dfdb;
+  --bg: #f6f7f5;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 8px 40px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+.course-select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.course-info {
+  margin: 4px 0 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* The table fills the width; it can scroll sideways on very small screens. */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--green);
+  color: white;
+  padding: 8px 2px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+td {
+  padding: 2px;
+  border-top: 1px solid var(--line);
+}
+
+td.hole {
+  font-weight: 600;
+}
+
+td.muted {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* The boxes where you type strokes: big enough for a thumb. */
+input.score {
+  width: 100%;
+  max-width: 56px;
+  height: 36px;
+  font-size: 1.05rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+}
+
+input.score:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
+/* Colours for the score compared to par. */
+input.score.under {
+  background: #d6efdc;
+  font-weight: 700;
+}
+input.score.bogey {
+  background: #fdf3dc;
+}
+input.score.over {
+  background: #fbe1dc;
+}
+
+tr.sum td {
+  background: var(--green-light);
+  font-weight: 700;
+  padding: 8px 2px;
+}
+
+tr.vs-par td {
+  color: var(--green);
+  font-size: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

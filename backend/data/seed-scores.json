@@ -1,0 +1,9 @@
+{
+  "courseId": "santa-clara",
+  "comment": "Strokes for holes 1-18, copied from source/santa-clara-scorekort-karsten-kasper-kristian.md",
+  "players": {
+    "Karsten": [5, 5, 4, 5, 4, 4, 6, 9, 4, 5, 5, 5, 3, 5, 4, 5, 4, 5],
+    "Kasper": [4, 5, 3, 4, 5, 3, 5, 7, 3, 5, 4, 5, 3, 4, 5, 6, 4, 5],
+    "Kristian": [6, 5, 5, 5, 7, 4, 6, 7, 4, 5, 4, 5, 4, 8, 3, 5, 6, 5]
+  }
+}
