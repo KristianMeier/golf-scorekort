@@ -2,24 +2,10 @@
 // The whole page: a dropdown to pick a course and the scorecard below it.
 import { useEffect, useState } from 'react';
 import { getCourses, getCourse, getScores, saveScore } from './api.js';
+import { loadLastCourse, storeLastCourse } from './lastCourse.js';
 import CourseSelect from './components/CourseSelect.jsx';
 import ScoreTable from './components/ScoreTable.jsx';
-
-// Remember the last chosen course in the browser (nice when you reopen the page).
-function loadLastCourse() {
-  try {
-    return localStorage.getItem('lastCourse');
-  } catch {
-    return null;
-  }
-}
-function storeLastCourse(id) {
-  try {
-    localStorage.setItem('lastCourse', id);
-  } catch {
-    // Not important if this fails.
-  }
-}
+import Nav from './components/Nav.jsx';
 
 export default function App() {
   const [courses, setCourses] = useState([]); // list for the dropdown
@@ -82,6 +68,7 @@ export default function App() {
   return (
     <main>
       <header>
+        <Nav current="scorecard" />
         <h1>⛳ Scorekort</h1>
         <CourseSelect courses={courses} value={courseId} onChange={setCourseId} />
       </header>

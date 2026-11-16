@@ -157,6 +157,111 @@ button {
   font-size: 0.9rem;
 }
 
+/* Links at the top: Scorekort | Stableford */
+.nav {
+  display: flex;
+  gap: 6px;
+}
+
+.nav a {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+/* Stableford leaderboard */
+.leaderboard {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  counter-reset: place;
+}
+
+.leaderboard li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  counter-increment: place;
+}
+
+.leaderboard li:first-child {
+  border-top: none;
+}
+
+/* Shows 1. 2. 3. in front of each name */
+.leaderboard li::before {
+  content: counter(place) '.';
+  font-weight: 700;
+  color: var(--muted);
+  width: 1.5em;
+}
+
+.lb-name {
+  flex: 1;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-name small {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lb-points {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+/* Points per hole: the number big, strokes and • small underneath */
+td.pts-cell {
+  padding: 4px 2px;
+}
+
+.pts {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+td.pts-cell small {
+  display: block;
+  min-height: 1em;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.pts-0 {
+  color: #b3402e;
+}
+.pts-3,
+.pts-4,
+.pts-5 {
+  color: var(--green);
+}
+.pts-none {
+  color: var(--line);
+}
+
 .note {
   margin-top: 16px;
   font-size: 0.8rem;
