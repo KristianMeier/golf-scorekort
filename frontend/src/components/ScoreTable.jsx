@@ -38,6 +38,44 @@ export default function ScoreTable({ course, players, scores, onScoreChange }) {
     const strokes = digits === '' ? null : Number(digits);
     if (strokes !== null && (strokes < 1 || strokes > 20)) return; // ignore nonsense
     onScoreChange(player, hole, strokes);
+
+    // Jump to the next box as soon as the score is complete.
+    // 2-9 are complete at once. A "1" might become 10-19, so we wait for
+    // a second digit (for a hole-in-one, just tap the next box yourself).
+    if (strokes !== null && (strokes >= 2 || digits.length === 2)) {
+      focusNextBox(player, hole);
+    }
+  }
+
+  // Move the cursor to the next player on the same hole. After the last
+  // player, go to the first player on the next hole.
+  function focusNextBox(player, hole) {
+    let nextIndex = players.indexOf(player) + 1;
+    let nextHole = hole;
+    if (nextIndex >= players.length) {
+      nextIndex = 0;
+      nextHole = hole + 1;
+    }
+    const nextBox = document.querySelector(
+      `input[data-hole="${nextHole}"][data-player="${players[nextIndex]}"]`
+    );
+    if (nextBox) nextBox.focus();
+  }
+
+  // The header row with the player names. It is shown at the top and
+  // again above hole 10, so you can see the names when you scroll on a phone.
+  function headerRow() {
+    return (
+      <tr>
+        <th>Hul</th>
+        <th>Par</th>
+        <th>SI</th>
+        <th>m</th>
+        {players.map((player) => (
+          <th key={player}>{player}</th>
+        ))}
+      </tr>
+    );
   }
 
   // One row per hole with an input box for each player.
@@ -59,6 +97,10 @@ export default function ScoreTable({ course, players, scores, onScoreChange }) {
                 pattern="[0-9]*"
                 value={strokes ?? ''}
                 onChange={(e) => handleInput(player, h.hole, e.target.value)}
+                // Select the old number when the box gets focus, so typing replaces it.
+                onFocus={(e) => e.target.select()}
+                data-hole={h.hole}
+                data-player={player}
                 aria-label={`${player} hul ${h.hole}`}
               />
             </td>
@@ -86,20 +128,11 @@ export default function ScoreTable({ course, players, scores, onScoreChange }) {
   return (
     <div className="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>Hul</th>
-            <th>Par</th>
-            <th>SI</th>
-            <th>m</th>
-            {players.map((player) => (
-              <th key={player}>{player}</th>
-            ))}
-          </tr>
-        </thead>
+        <thead>{headerRow()}</thead>
         <tbody>
           {front.map(holeRow)}
           {sumRow('Ud', front)}
+          {headerRow()}
           {back.map(holeRow)}
           {sumRow('Ind', back)}
           {sumRow('Total', course.holes)}

@@ -86,6 +86,19 @@ export default function StablefordPage() {
     : [];
   const ranking = [...results].sort((a, b) => b.total - a.total);
 
+  // The header row with the player names. Shown at the top and again above
+  // hole 10, so you can see the names when you scroll on a phone.
+  const headRow = (
+    <tr>
+      <th>Hul</th>
+      <th>Par</th>
+      <th>SI</th>
+      {results.map((r) => (
+        <th key={r.player}>{r.player}</th>
+      ))}
+    </tr>
+  );
+
   return (
     <main>
       <header>
@@ -120,16 +133,7 @@ export default function StablefordPage() {
           {/* Points per hole */}
           <div className="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Hul</th>
-                  <th>Par</th>
-                  <th>SI</th>
-                  {results.map((r) => (
-                    <th key={r.player}>{r.player}</th>
-                  ))}
-                </tr>
-              </thead>
+              <thead>{headRow}</thead>
               <tbody>
                 {course.holes.map((h, index) => (
                   // Fragment = a group of rows without an extra HTML element.
@@ -154,12 +158,15 @@ export default function StablefordPage() {
                       })}
                     </tr>
                     {h.hole === 9 && (
-                      <tr className="sum">
-                        <td colSpan={3}>Ud</td>
-                        {results.map((r) => (
-                          <td key={r.player}>{r.out}</td>
-                        ))}
-                      </tr>
+                      <>
+                        <tr className="sum">
+                          <td colSpan={3}>Ud</td>
+                          {results.map((r) => (
+                            <td key={r.player}>{r.out}</td>
+                          ))}
+                        </tr>
+                        {headRow /* the names again above hole 10 */}
+                      </>
                     )}
                   </Fragment>
                 ))}
